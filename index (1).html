@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FashionMart</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f4f4f4}
+header{background:black;color:white;display:flex;justify-content:space-between;padding:20px}
+nav{background:#222;text-align:center;padding:10px}
+nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ffcc00}
+.hero{height:300px;background:url("https://images.unsplash.com/photo-1441986300917-64674bd600d8") center/cover;display:flex;align-items:center;justify-content:center;color:white;font-size:40px;font-weight:bold}
+.section{padding:40px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
+.card{background:white;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.2);overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-content{padding:15px;text-align:center}
+button{background:black;color:white;border:none;padding:10px 15px;cursor:pointer;border-radius:5px;margin-top:5px}
+button:hover{background:#ffcc00;color:black}
+.cart{background:#ffcc00;color:black;padding:8px 15px;border-radius:20px}
+/* POPUP FORM */
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:none;justify-content:center;align-items:center}
+.form-box{background:white;padding:25px;width:350px;border-radius:10px}
+.form-box input,.form-box textarea,.form-box select{width:100%;padding:8px;margin:6px 0}
+.payment-box{display:none;text-align:center;margin-top:10px}
+.upi{background:#f4f4f4;padding:8px;margin:5px;border-radius:5px}
+footer{background:black;color:white;text-align:center;padding:20px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>FashionMart</h2>
+<div class="cart">Secure Payments</div>
+</header>
+
+<nav>
+<a href="#men">Men</a>
+<a href="#women">Women</a>
+<a href="#jewellery">Jewellery</a>
+</nav>
+
+<div class="hero">FashionMart Store</div>
+
+<!-- MEN SECTION -->
+<div class="section" id="men">
+<h2>Men Fashion</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+<div class="card-content">
+<h3>Blue Denim Jeans</h3>
+<p>₹799</p>
+<button onclick="buyProduct('Blue Denim Jeans',799)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+<div class="card-content">
+<h3>Casual Shirt</h3>
+<p>₹599</p>
+<button onclick="buyProduct('Casual Shirt',599)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+<div class="card-content">
+<h3>Black Jeans</h3>
+<p>₹850</p>
+<button onclick="buyProduct('Black Jeans',850)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<div class="card-content">
+<h3>White Formal Shirt</h3>
+<p>₹699</p>
+<button onclick="buyProduct('White Formal Shirt',699)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+<div class="card-content">
+<h3>Stylish Denim</h3>
+<p>₹820</p>
+<button onclick="buyProduct('Stylish Denim',820)">Buy Now</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- WOMEN SECTION -->
+<div class="section" id="women">
+<h2>Women Fashion</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583743814966-8936f37f4678">
+<div class="card-content">
+<h3>Women Skinny Jeans</h3>
+<p>₹899</p>
+<button onclick="buyProduct('Women Skinny Jeans',899)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070">
+<div class="card-content">
+<h3>Women Stylish Shirt</h3>
+<p>₹699</p>
+<button onclick="buyProduct('Women Stylish Shirt',699)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+<div class="card-content">
+<h3>Fashion Top</h3>
+<p>₹650</p>
+<button onclick="buyProduct('Fashion Top',650)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e">
+<div class="card-content">
+<h3>Women Denim</h3>
+<p>₹820</p>
+<button onclick="buyProduct('Women Denim',820)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
+<div class="card-content">
+<h3>Trendy Shirt</h3>
+<p>₹700</p>
+<button onclick="buyProduct('Trendy Shirt',700)">Buy Now</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- JEWELLERY SECTION -->
+<div class="section" id="jewellery">
+<h2>Jewellery</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638">
+<div class="card-content">
+<h3>Gold Necklace</h3>
+<p>₹1200</p>
+<button onclick="buyProduct('Gold Necklace',1200)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f">
+<div class="card-content">
+<h3>Diamond Earrings</h3>
+<p>₹1150</p>
+<button onclick="buyProduct('Diamond Earrings',1150)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e">
+<div class="card-content">
+<h3>Luxury Ring</h3>
+<p>₹1100</p>
+<button onclick="buyProduct('Luxury Ring',1100)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d">
+<div class="card-content">
+<h3>Silver Bracelet</h3>
+<p>₹1050</p>
+<button onclick="buyProduct('Silver Bracelet',1050)">Buy Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab8d">
+<div class="card-content">
+<h3>Elegant Pendant</h3>
+<p>₹1080</p>
+<button onclick="buyProduct('Elegant Pendant',1080)">Buy Now</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ORDER POPUP -->
+<div class="popup" id="popup">
+<div class="form-box">
+<h3>Delivery Details</h3>
+<input placeholder="Name" id="name">
+<input placeholder="Phone Number" id="phone">
+<input placeholder="Email" id="email">
+<textarea placeholder="Address" id="address"></textarea>
+<input placeholder="Pin Code" id="pincode">
+<button onclick="showPayment()">Submit</button>
+
+<div class="payment-box" id="payment">
+<h3>Select Payment App</h3>
+<select id="method">
+<option value="gpay">Google Pay</option>
+<option value="phonepe">PhonePe</option>
+<option value="paytm">Paytm</option>
+</select>
+<button onclick="payNow()">Proceed to Pay</button>
+
+<div class="upi">
+<p>UPI IDs:</p>
+<p>GPay: rameshbesra7870994267@okaxsis</p>
+<p>PhonePe: 7870994267-3@ibl</p>
+<p>Paytm: 7870994267@pthdfc</p>
+</div>
+</div>
+
+<button onclick="closeForm()">Close</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 FashionMart</p>
+</footer>
+
+<script>
+let productName="";
+let price=0;
+
+function buyProduct(name,p){
+    productName=name;
+    price=p;
+    document.getElementById("popup").style.display="flex";
+    document.getElementById("payment").style.display="none";
+}
+
+function closeForm(){
+    document.getElementById("popup").style.display="none";
+    document.getElementById("payment").style.display="none";
+}
+
+function showPayment(){
+    let name=document.getElementById("name").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let address=document.getElementById("address").value.trim();
+    let pincode=document.getElementById("pincode").value.trim();
+    if(!name || !phone || !email || !address || !pincode){
+        alert("Please fill all delivery details!");
+        return;
+    }
+    document.getElementById("payment").style.display="block";
+}
+
+function payNow(){
+    let method=document.getElementById("method").value;
+    let upi="";
+    if(method==="gpay") upi="rameshbesra7870994267@okaxsis";
+    if(method==="phonepe") upi="7870994267-3@ibl";
+    if(method==="paytm") upi="7870994267@pthdfc";
+
+    let link=`upi://pay?pa=${upi}&pn=FashionMart&am=${price}&cu=INR`;
+    window.location.href=link;
+}
+</script>
+
+</body>
+</html>
